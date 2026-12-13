@@ -1,3 +1,36 @@
+# BastionPay
+
+## Summary (English)
+
+BastionPay is an **educational financial service** built to show web application security design from start to finish. It connects to an Open Banking test bed (a bundled mock server, `mock-openbanking`, stands in for the real one) and keeps its own ledger-based virtual accounts. **There is no real deployment and no real money moves.** Everything runs locally.
+
+**Features**
+- Sign-up and login with JWT in HttpOnly cookies, plus email verification
+- Open Banking account linking, balance and transaction lookup
+- Ledger-based transfers, with member tiers (STANDARD / VIP / VVIP) that set per-transfer limits
+- Security event logging (JSONL + DB), automatic account lockout, IP blocking, and a security dashboard
+- Hooks for security monitoring automation (Graylog, Wazuh, n8n, pfSense), including a server-to-server API protected by an API key
+
+**Stack:** Spring Boot 4.1, Java 21, Thymeleaf (server-side rendering), vanilla JS, MySQL 8, Flyway, Spring Security. The CSP forbids inline scripts and styles, and static assets are served locally.
+
+**Repository layout**
+
+| Path | Contents |
+|---|---|
+| `src/` | The BastionPay application |
+| `mock-openbanking/` | Fake Open Banking server for training (port 8090). See its own README |
+| `db/seed/` | Development and test seed data. See its README |
+| `docs/security-events.md` | Security event, lockout and dashboard specification |
+| `docker/`, `ops/` | MySQL compose file and log shipper config |
+| `PRODUCT.md`, `checklist.md` | Product notes and implementation checklist (Korean) |
+
+**Getting started:** copy `.env.example` to `.env` and fill in the values. Spring does not read `.env` by itself, so inject it through your IDE run configuration. Start MySQL with `docker/docker-compose.yml`, start `mock-openbanking`, then run `./gradlew bootRun`. Seed data is described in `db/seed/README.md`.
+
+---
+
+
+---
+
 # BastionPay 프로젝트 작업 정리
 
 > TEAM KAVANAH · 오픈뱅킹·가상계좌 서비스를 지키는 웹 방어 · 망 분리 · 관제 · 자동 대응 체계
